@@ -1,0 +1,322 @@
+/* Variables de Colores */
+:root {
+    --light-pink: #ffc8dd;
+    --primary-pink: #e07a9e;
+    --dark-pink: #d94f7d;
+    --text-color-light: #444;
+    --text-color-dark: #fff;
+    --bg-light: linear-gradient(135deg, #f7e1ed 0%, #ffe9f2 100%);
+    --bg-dark: linear-gradient(135deg, #3a3f58 0%, #1e2029 100%);
+    --shadow-light: rgba(0, 0, 0, 0.15);
+}
+
+/* --- Estilos Generales y Tipografía --- */
+* {
+    box-sizing: border-box;
+    transition: background-color 0.8s ease, color 0.8s ease; /* Transición suave para modo noche */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--text-color-light);
+    background: var(--bg-light);
+}
+
+/* Modo Noche: Sobreescribe variables y fondo */
+body.dark-mode {
+    color: var(--text-color-dark);
+    background: var(--bg-dark);
+}
+
+.main-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: var(--primary-pink);
+    text-shadow: 1px 1px 5px var(--shadow-light);
+}
+body.dark-mode .main-title {
+    color: var(--light-pink);
+    text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.1);
+}
+
+#main-container {
+    text-align: center;
+    padding: 20px;
+    max-width: 700px;
+    width: 90%;
+    z-index: 10;
+}
+
+/* --- Contador --- */
+#countdown-wrapper {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 30px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px var(--shadow-light);
+    margin-bottom: 40px;
+}
+body.dark-mode #countdown-wrapper {
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+#countdown-status {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: var(--dark-pink);
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--primary-pink);
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+body.dark-mode .time-unit {
+    background: var(--dark-pink);
+}
+
+.time-digit {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    /* Animación de flip/scale para la actualización */
+    animation: digitUpdate 0.2s ease-out; 
+}
+
+@keyframes digitUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.time-label {
+    font-size: 0.8rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* --- Frase Romántica --- */
+#dynamic-phrase {
+    font-style: italic;
+    font-size: 1.4rem;
+    height: 35px; /* Altura fija para evitar saltos al cambiar la frase */
+    line-height: 1.4;
+    color: var(--primary-pink);
+    font-weight: 700;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* --- Firma Animada --- */
+#signature-wrapper {
+    margin-top: 50px;
+    font-size: 1.5rem;
+    color: var(--dark-pink);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-align: right;
+    min-height: 25px;
+}
+
+/* Efecto máquina de escribir */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+#signature {
+    overflow: hidden; /* Oculta el texto hasta que se escribe */
+    border-right: .15em solid var(--dark-pink); /* Simula el cursor */
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+    display: inline-block;
+    opacity: 0; /* Inicialmente oculto */
+}
+
+/* --- Modo Sorpresa (<10 min) --- */
+#surprise-mode {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff007f; /* Rosa brillante */
+    margin-top: 20px;
+}
+
+.pulse {
+    animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; text-shadow: 0 0 5px #ff007f; }
+    100% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 10px #ff007f; }
+}
+
+/* --- Corazones Flotantes (Animation) --- */
+/* --- Corazones Flotantes (Animation) --- */
+.heart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-pink);
+    transform: rotate(-45deg);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    /* Aplicar una de las animaciones de flotación predefinidas */
+    animation: floatHeart 15s linear infinite; 
+}
+
+/* Base de la forma del corazón (sin cambios) */
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.heart::before { top: -50%; left: 0; }
+.heart::after { top: 0; left: 50%; }
+
+/* Definimos los keyframes de flotación estándar para que suban */
+@keyframes floatHeart {
+    0% { transform: translateY(0vh) rotate(-45deg); opacity: 0; }
+    5% { opacity: 0.5; }
+    95% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+}
+
+/* Para darle un toque de movimiento lateral aleatorio, usaremos clases auxiliares */
+.heart.side-1 { animation: floatHeart 18s linear infinite, sway1 3s ease-in-out infinite alternate; }
+.heart.side-2 { animation: floatHeart 12s linear infinite, sway2 2.5s ease-in-out infinite alternate; }
+.heart.side-3 { animation: floatHeart 16s linear infinite, sway3 4s ease-in-out infinite alternate; }
+
+
+/* Animaciones de balanceo lateral */
+@keyframes sway1 {
+    from { margin-left: -50px; }
+    to { margin-left: 50px; }
+}
+@keyframes sway2 {
+    from { margin-left: 30px; }
+    to { margin-left: -30px; }
+}
+@keyframes sway3 {
+    from { margin-left: -70px; }
+    to { margin-left: 70px; }
+}
+
+/* La animación se define en JS para un movimiento más aleatorio */
+
+/* --- Evento Final (Cero) --- */
+body.event-end {
+    background: linear-gradient(135deg, #f7e1ed 0%, #ff69b4 100%) !important; /* Nuevo fondo cálido */
+}
+
+/* --- Carta Animada Final --- */
+#final-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Inicialmente oculto y encogido */
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    max-width: 90%;
+    width: 450px;
+    text-align: center;
+    z-index: 100;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.27); /* Animación de rebote */
+    border: 5px solid var(--dark-pink);
+}
+
+#final-card.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card-content h2 {
+    color: var(--dark-pink);
+    font-size: 2rem;
+}
+.card-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* --- Notificación Toast --- */
+#toast-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--dark-pink);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 101;
+    transform: translateX(120%); /* Oculto a la derecha */
+    opacity: 0;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    font-weight: 700;
+}
+
+#toast-notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* --- Confeti (Placeholder) --- */
+/* Se recomienda usar una librería JS para confeti para un mejor rendimiento/efecto, 
+   pero se puede simular con un contenedor de partículas si es necesario. 
+   Para este proyecto, el JS se enfocará en la carta y la notificación. */
+
+/* --- Media Queries (Responsividad) --- */
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.8rem;
+    }
+    .time-digit {
+        font-size: 2.5rem;
+    }
+    .time-label {
+        font-size: 0.7rem;
+    }
+    #countdown {
+        gap: 8px;
+    }
+    #dynamic-phrase {
+        font-size: 1.1rem;
+    }
+    #signature-wrapper {
+        font-size: 1.2rem;
+    }
+    #final-card {
+        padding: 30px;
+        width: 95%;
+    }
+}
